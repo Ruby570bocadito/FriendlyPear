@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><title>Export Peri</title>
+<!-- Builds peri.glb: the model plus one looping clip per mood. Serve this folder and open the page to download it. -->
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<a id="save" download="peri.glb">Building…</a>
+<script type="module">
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { createPeri, bakeClips } from './peri.js';
+const peri = createPeri(), animations = bakeClips(peri);
+peri.setMood('calm', true); peri.update(0, 1);
+const glb = await new GLTFExporter().parseAsync(peri.root, { binary: true, animations });
+const link = document.getElementById('save');
+link.href = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' })); link.textContent = `peri.glb (${(glb.byteLength / 1e6).toFixed(1)} MB)`;
+window.glb = glb;
+</script>
